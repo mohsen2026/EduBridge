@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>EduBridge Tests</title>
+
+    <script src="../data.js"></script>
+
+    <style>
+        body {
+            background: #102c25;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 35px;
+        }
+
+        .pass {
+            color: #a1e9b8;
+        }
+
+        .fail {
+            color: #ff8585;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>EduBridge - Project Tests</h1>
+
+    <div id="results"></div>
+
+    <script>
+
+        const results = document.getElementById("results");
+
+        function test(name, condition) {
+
+            const p = document.createElement("p");
+
+            p.className = condition ? "pass" : "fail";
+
+            p.textContent = `${condition ? "PASS" : "FAIL"}: ${name}`;
+
+            results.appendChild(p);
+        }
+
+        test(
+            "12 scholarship records",
+            SCHOLARSHIPS.length === 12
+        );
+
+        test(
+            "6 educational courses",
+            COURSES.length === 6
+        );
+
+        test(
+            "18 educational lessons",
+            COURSES.reduce(
+                (sum, course) => sum + course.lessons.length,
+                0
+            ) === 18
+        );
+
+        test(
+            "All scholarship IDs are unique",
+            new Set(SCHOLARSHIPS.map(item => item.id)).size
+                === SCHOLARSHIPS.length
+        );
+
+        test(
+            "All scholarships have both languages",
+            SCHOLARSHIPS.every(item =>
+                item.title.ar && item.title.en
+            )
+        );
+
+        test(
+            "All quizzes have valid answers",
+            COURSES.every(course =>
+                course.lessons.every(lesson =>
+                    Number.isInteger(lesson.answer) &&
+                    lesson.answer >= 0 &&
+                    lesson.answer < lesson.options.length
+                )
+            )
+        );
+
+        test(
+            "Funding categories are valid",
+            SCHOLARSHIPS.every(item => FUNDING[item.funding])
+        );
+
+        test(
+            "Degree categories are valid",
+            SCHOLARSHIPS.every(item => LEVELS[item.level])
+        );
+
+        test(
+            "6 resource guides available",
+            RESOURCES.length === 6
+        );
+
+    </script>
+
+</body>
+
+</html>
